@@ -99,7 +99,15 @@ h2{font-size:2.36rem}
 .sidebar .paper{padding:23px clamp(18px,1.8vw,25px) 26px}
 .sidebar .paper:target{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
 .publications:target #pub-label,.sidebar :target h2{color:var(--accent)}
-.news h2{font-size:2rem}
+.sidebar h2{font-size:2rem}
+.education{font-size:.9rem;line-height:1.45}
+.education h3{margin-top:16px;font-size:1rem;text-wrap:balance}
+.education dl+h3{border-top:1px solid var(--line);padding-top:16px}
+.education p{margin-top:4px;color:var(--muted);font-size:.855rem}
+.education dl,.education dd{margin:0}
+.education dt{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 8px;color:var(--ink);font-weight:600;margin:11px 0 2px}
+.education dt span{color:var(--accent);font-size:.845rem;font-variant-numeric:tabular-nums}
+.education time{font:inherit}
 ol,ul{padding:0;list-style:none}
 .news ol{margin:20px 0 0 5px}
 .news li{position:relative;padding:0 0 22px 19px}
@@ -147,7 +155,6 @@ sup{font-size:.78em;vertical-align:super;line-height:0}
 .resources svg{width:16px;height:16px}
 .resources>*:hover{color:var(--secondary);text-decoration:underline;text-underline-offset:3px}
 .js #papers:not(.all) [data-additional],html:not(.js) :is(.switch,.theme,.cite-button){display:none}
-.honors h2{font-size:2rem}
 .honors ul{margin-top:14px}
 .honors li{display:flex;gap:25px;align-items:baseline;padding:15px 0;border-top:1px solid var(--line)}
 .honors strong{color:var(--ink);font-weight:600}

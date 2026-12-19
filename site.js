@@ -163,10 +163,10 @@ document.addEventListener('scroll',()=>{
   const news=$('#news').getBoundingClientRect();
   const pubs=$('#publications').getBoundingClientRect();
   const honors=$('#honors').getBoundingClientRect();
-  const twoColumns=Math.abs(news.top-pubs.top)<2;
+  const twoColumns=news.right<=pubs.left;
   if(atTop) active('about');
   else if(twoColumns){
-    // News and Publications share a row. Respect explicit sidebar links.
+    // The sidebar shares vertical space with publications. Respect explicit sidebar links.
     if(location.hash==='#news' && news.top<145 && news.bottom>105) active('news');
     else if(location.hash==='#honors' && honors.top<window.innerHeight && honors.bottom>105) active('honors');
     else active(pubs.top<140 || atBottom ? 'publications' : 'about');
