@@ -100,14 +100,20 @@ h2{font-size:2.36rem}
 .sidebar .paper:target{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
 .publications:target #pub-label,.sidebar :target h2{color:var(--accent)}
 .sidebar h2{font-size:2rem}
-.education{font-size:.9rem;line-height:1.45}
-.education h3{margin-top:16px;font-size:1rem;text-wrap:balance}
-.education dl+h3{border-top:1px solid var(--line);padding-top:16px}
-.education p{margin-top:4px;color:var(--muted);font-size:.855rem}
-.education dl,.education dd{margin:0}
-.education dt{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 8px;color:var(--ink);font-weight:600;margin:11px 0 2px}
-.education dt span{color:var(--accent);font-size:.845rem;font-variant-numeric:tabular-nums}
-.education time{font:inherit}
+.sidebar .education{padding-inline:clamp(15px,1.5vw,22px);font-size:.875rem;line-height:1.45}
+.education h3{margin-top:18px;font-size:.95rem;font-weight:620;text-wrap:balance}
+.education dl+h3{border-top:1px solid var(--line);padding-top:18px}
+.education p{margin-top:3px;color:var(--muted);font-size:.82rem}
+.education dl{margin:13px 0 0 3px}
+.education dl>div{position:relative;padding-left:14px}
+.education dl>div:not(:last-child){padding-bottom:14px}
+.education dl>div:not(:last-child)::before{content:"";position:absolute;left:0;top:.72em;bottom:-.72em;width:1px;background:var(--line)}
+.education dt{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:0 8px;color:var(--accent);font-weight:600}
+.education dt::before{content:"";box-sizing:border-box;position:absolute;left:-3px;top:calc(.72em - 3.5px);width:7px;height:7px;border:1.5px solid var(--accent);border-radius:50%;background:var(--paper)}
+.education .current dt::before{background:var(--accent);box-shadow:0 0 0 3px var(--highlight)}
+.education dt span{font-size:.8rem;font-weight:450;color:var(--muted);font-variant-numeric:tabular-nums}
+.education time{font:inherit;color:inherit}
+.education dd{margin:2px 0 0;letter-spacing:-.008em;text-wrap:balance}
 ol,ul{padding:0;list-style:none}
 .news ol{margin:20px 0 0 5px}
 .news li{position:relative;padding:0 0 22px 19px}
