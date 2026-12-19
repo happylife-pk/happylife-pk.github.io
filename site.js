@@ -5,7 +5,7 @@ const theme = $('.theme');
 function setModeLabel(){
   theme.title = root.dataset.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
   theme.setAttribute('aria-label',theme.title);
-  $('.brand').setAttribute('aria-label', root.dataset.theme==='dark' ? 'Paper++ · Kai Peng home' : 'Kai Peng home');
+  $('.brand').setAttribute('aria-label', root.dataset.theme==='dark' ? 'Paper++ · Kai Peng home' : 'Paper · Kai Peng home');
 }
 setModeLabel();
 theme.addEventListener('click', () => {

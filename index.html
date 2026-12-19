@@ -8,16 +8,17 @@
   <link rel="icon" type="image/jpeg" href="assets/avatar.jpg">
   <link rel="preload" href="assets/serif.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
   <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('kp-appearance')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
-  <script defer src="site.js?v=4"></script>
+  <script defer src="site.js?v=5"></script>
 </head>
 <body>
 <canvas id="starfield" aria-hidden="true"></canvas>
 <a class="skip" href="#about">Skip to content</a>
 <header>
   <div class="bar shell">
-    <a class="brand" aria-label="Kai Peng home" href="#about">
+    <a class="brand" aria-label="Paper · Kai Peng home" href="#about">
+      <span class="wordmark" aria-hidden="true">Paper</span>
       <svg class="day-mark" width="48" height="48" viewBox="0 0 48 48" aria-hidden="true" fill="none">
         <defs><radialGradient id="sunlight" cx=".35" cy=".28" r=".78">
           <stop stop-color="#fff0a1"/><stop offset=".56" stop-color="#ffd45b"/><stop offset="1" stop-color="#ffb636"/>
@@ -26,8 +27,11 @@
           <path d="M24 3v4m0 34v4M3 24h4m34 0h4M9.2 9.2l2.9 2.9m23.8 23.8 2.9 2.9m0-29.6-2.9 2.9M12.1 35.9l-2.9 2.9"/>
         </g>
         <circle cx="24" cy="24" r="12.5" fill="url(#sunlight)" stroke="#f6b533"/>
+        <g class="sun-glint" stroke="#fffef1" stroke-width="1.8" stroke-linecap="round">
+          <path d="M24 19.5v9M19.5 24h9"/>
+          <path d="M24 19.5v9M19.5 24h9"/>
+        </g>
       </svg>
-      <span class="wordmark" aria-hidden="true">Paper</span>
       <svg class="night-mark" width="48" height="48" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke-linecap="round" stroke="currentColor">
         <defs>
           <radialGradient id="starlight">
