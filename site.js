@@ -5,6 +5,7 @@ const theme = $('.theme');
 function setModeLabel(){
   theme.title = root.dataset.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
   theme.setAttribute('aria-label',theme.title);
+  $('.brand').setAttribute('aria-label', root.dataset.theme==='dark' ? 'Paper++ · Kai Peng home' : 'Kai Peng home');
 }
 setModeLabel();
 theme.addEventListener('click', () => {
@@ -44,15 +45,16 @@ function setupStarfield(){
       for (let i=0;i<count;i++) {
         stars.push({
           x:start+random(.17,.83)*span, y:(i+Math.random())/count,
-          speed:random(11,30), phase:random(0,Math.PI*2), size:random(5,maxSize),
+          speed:random(10,24), phase:random(0,Math.PI*2), size:random(6,maxSize),
           drift:random(sway*.3,sway), light:random(.58,1)
         });
       }
     }
-    sprinkle(0,side,edgeCount,Math.min(side*.5,15),side*.13);
-    sprinkle(width-side,side,edgeCount,Math.min(side*.5,15),side*.13);
-    if (gap>16) sprinkle(left,gap,4,Math.min(12,gap*.42),gap*.09);
-    sprinkle(side,width-2*side,Math.round(width/23),15,22);
+    const edgeSize = Math.max(9,Math.min(side*.65,19));
+    sprinkle(0,side,edgeCount,edgeSize,side*.13);
+    sprinkle(width-side,side,edgeCount,edgeSize,side*.13);
+    if (gap>16) sprinkle(left,gap,4,Math.min(14,gap*.5),gap*.09);
+    sprinkle(side,width-2*side,Math.round(width/26),19,22);
     dirty = true;
   }
 
@@ -79,14 +81,28 @@ function setupStarfield(){
       }
       if (fade<=0) continue;
       const pulse = .75+.25*Math.sin(phase*2.4);
-      const r = star.size*(.35+.15*pulse);
+      const r = star.size*(.37+.15*pulse);
+      ctx.save();
+      ctx.translate(x,y);
+      ctx.scale(r,r);
       ctx.globalAlpha = star.light*fade*pulse;
-      ctx.strokeStyle = '#ffda72';
-      ctx.lineWidth = Math.max(1.25,r*.32);
+      ctx.fillStyle = '#ffdb80';
       ctx.beginPath();
-      ctx.moveTo(x-r,y);ctx.lineTo(x+r,y);
-      ctx.moveTo(x,y-r);ctx.lineTo(x,y+r);
-      ctx.stroke();
+      ctx.moveTo(0,-1);
+      ctx.bezierCurveTo(.13,-.35,.24,-.15,.89,0);
+      ctx.bezierCurveTo(.24,.15,.13,.35,0,1);
+      ctx.bezierCurveTo(-.13,.35,-.24,.15,-.89,0);
+      ctx.bezierCurveTo(-.24,-.15,-.13,-.35,0,-1);
+      ctx.fill();
+      if (star.size >= 12) {
+        ctx.strokeStyle = 'rgba(255,253,228,.82)';
+        ctx.lineWidth = .115;
+        ctx.beginPath();
+        ctx.moveTo(-.23,0);ctx.lineTo(.23,0);
+        ctx.moveTo(0,-.23);ctx.lineTo(0,.23);
+        ctx.stroke();
+      }
+      ctx.restore();
     }
   }
   function refresh(){
