@@ -1,6 +1,8 @@
 @font-face{font-family:DM;src:url(assets/sans.woff2) format('woff2');font-weight:400 700;font-display:swap}
 @font-face{font-family:Cormorant;src:url(assets/serif.woff2) format('woff2');font-weight:500 600;font-display:swap}
 @font-face{font-family:Han;src:url(assets/han.woff2) format('woff2');font-weight:400;font-display:swap}
+/* Lettering subset of Lobster, distributed under the SIL OFL in assets/Lobster-OFL.txt. */
+@font-face{font-family:PaperMark;src:url(assets/paper.woff2) format('woff2');font-weight:400;font-display:swap}
 *{box-sizing:border-box}
 :root {
   --bg:#f7faff;--paper:#fff;--header:#f8fbfff2;--ink:#142942;--body:#334962;--muted:#546a82;
@@ -38,9 +40,9 @@ header{position:sticky;top:0;z-index:3;background:var(--header);backdrop-filter:
 .day-mark{filter:drop-shadow(0 1px 6px #ffc74f4d)}
 .rays,.cluster,.constellation{transform-origin:24px 24px}
 .brand .night-mark,.brand .wordmark,[data-theme=dark] .brand .day-mark{display:none}
-[data-theme=dark] .brand{display:flex;align-items:center;width:max-content;gap:2px;border-radius:8px}
-[data-theme=dark] .brand .wordmark{display:block;font:600 2.1rem/1 Cormorant,Georgia,serif;letter-spacing:-.035em;color:var(--heading)}
-[data-theme=dark] .brand .night-mark{display:block;width:40px;color:#ffda74;filter:drop-shadow(0 0 5px #ffd46256)}
+[data-theme=dark] .brand{display:flex;align-items:center;width:max-content;gap:4px;border-radius:8px}
+[data-theme=dark] .brand .wordmark{display:block;font:400 2.125rem/1 PaperMark,"Segoe Script",cursive;transform:translateY(-.075em) rotate(-4deg);color:var(--heading)}
+[data-theme=dark] .brand .night-mark{display:block;width:43px;color:#ffda74;filter:drop-shadow(0 0 5px #ffd46256)}
 .cluster,.constellation{transition:opacity .4s,transform .4s}
 .constellation{opacity:0;transform:scale(.65)}
 .brand:is(:hover,:focus-visible,:active) .cluster{opacity:0;transform:scale(.6)}
@@ -50,8 +52,8 @@ header{position:sticky;top:0;z-index:3;background:var(--header);backdrop-filter:
 main,footer{position:relative;z-index:1}
 @media(prefers-reduced-motion:no-preference){
  .rays{animation:daylight 60s linear infinite}
- .cluster path{animation:shine 4s ease-in-out infinite alternate}
- .cluster path:nth-child(2){animation-delay:-2.7s}
+ .cluster use{animation:shine 4s ease-in-out infinite alternate}
+ .cluster use:nth-child(2){animation-delay:-2.7s}
 }
 @keyframes daylight{to{transform:rotate(360deg)}}
 @keyframes shine{from{opacity:.73}to{opacity:1}}
@@ -90,10 +92,10 @@ h1 [lang]{font:400 .72em/1 Han,"Songti SC",SimSun,serif;letter-spacing:.04em;ver
 .social:last-child span{right:0;left:auto;transform:none}
 .social:hover span,.social:focus-visible span{opacity:1}
 .intro p{font-size:1.075rem;line-height:1.73;margin-top:15px;max-width:79ch}
-.intro a:not(.social),.news a{color:var(--accent);font-weight:550}
-.intro a:not(.social):hover,.news a:hover,footer a:hover,.email:hover{text-decoration:underline;text-underline-offset:4px}
-.collaboration{display:flex;align-items:center;gap:9px;width:fit-content;max-width:100%;margin-top:14px;min-height:34px;line-height:1.45;text-wrap:balance}
-.collaboration .icon{padding:5px;background:var(--highlight);border-radius:50%}
+.intro a:not(.social,.collaboration),.collaboration strong,.news a{color:var(--accent);font-weight:550}
+.intro a:not(.social,.collaboration):hover,.collaboration:hover strong,.news a:hover,footer a:hover,.email:hover{text-decoration:underline;text-underline-offset:4px}
+.intro .collaboration{display:flex;align-items:center;gap:9px;width:fit-content;min-height:34px;color:inherit;text-wrap:balance}
+.collaboration .icon{padding:5px;color:var(--accent);background:var(--highlight);border-radius:50%}
 .sound,.vision{color:var(--secondary);font-weight:650;background:linear-gradient(transparent 74%,var(--tint) 74%)}
 .vision{color:var(--accent);background:linear-gradient(transparent 74%,var(--highlight) 74%)}
 h2{font-size:2.36rem}
