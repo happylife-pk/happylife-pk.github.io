@@ -13,6 +13,106 @@ theme.addEventListener('click', () => {
   try { localStorage.setItem('kp-appearance',root.dataset.theme); } catch {}
 });
 
+// Keep the open sky behind the page. Opaque cards hide stars on their own.
+function setupStarfield(){
+  const canvas = $('#starfield');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const main = $('main');
+  const profile = $('.profile');
+  const intro = $('.intro');
+  const viewer = $('#viewer');
+  const words = document.querySelectorAll('.intro h1,.profiles,.intro p,.section-heading h2,.section-heading .switch,.note,footer');
+  let width, height, stars, boxes, frame, last = 0, elapsed = 0, dirty = true;
+  const random = (a,b) => a + Math.random() * (b-a);
+
+  function layout(){
+    width = canvas.clientWidth;
+    height = canvas.clientHeight;
+    const density = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = Math.round(width * density);
+    canvas.height = Math.round(height * density);
+    ctx.setTransform(density,0,0,density,0,0);
+    ctx.lineCap = 'round';
+    const side = main.getBoundingClientRect().left;
+    const left = profile.getBoundingClientRect().right;
+    const gap = intro.getBoundingClientRect().left - left;
+    const edgeCount = Math.max(5, Math.round(side / 14));
+    stars = [];
+    function sprinkle(start, span, count, maxSize, sway){
+      for (let i=0;i<count;i++) {
+        stars.push({
+          x:start+random(.17,.83)*span, y:(i+Math.random())/count,
+          speed:random(11,30), phase:random(0,Math.PI*2), size:random(5,maxSize),
+          drift:random(sway*.3,sway), light:random(.58,1)
+        });
+      }
+    }
+    sprinkle(0,side,edgeCount,Math.min(side*.5,15),side*.13);
+    sprinkle(width-side,side,edgeCount,Math.min(side*.5,15),side*.13);
+    if (gap>16) sprinkle(left,gap,4,Math.min(12,gap*.42),gap*.09);
+    sprinkle(side,width-2*side,Math.round(width/23),15,22);
+    dirty = true;
+  }
+
+  function paint(now){
+    frame = 0;
+    if (root.dataset.theme!=='dark' || document.hidden || viewer.open) return;
+    if (!motion.matches) frame = requestAnimationFrame(paint);
+    if (last && now-last<32 && !dirty) return;
+    if (!motion.matches && last) elapsed += Math.min(now-last,80)/1000;
+    last = now;
+    if (dirty) {
+      boxes = Array.from(words,element=>element.getBoundingClientRect());
+      dirty = false;
+    }
+    ctx.clearRect(0,0,width,height);
+    for (const star of stars) {
+      const phase = elapsed*.58 + star.phase;
+      const x = star.x + Math.sin(phase)*star.drift;
+      const y = (star.y*(height+40) + elapsed*star.speed)%(height+40)-20;
+      let fade = 1;
+      for (const box of boxes) {
+        const distance = Math.max(box.left-x,x-box.right,box.top-y,y-box.bottom);
+        fade = Math.min(fade,(distance-5)/14);
+      }
+      if (fade<=0) continue;
+      const pulse = .75+.25*Math.sin(phase*2.4);
+      const r = star.size*(.35+.15*pulse);
+      ctx.globalAlpha = star.light*fade*pulse;
+      ctx.strokeStyle = '#ffda72';
+      ctx.lineWidth = Math.max(1.25,r*.32);
+      ctx.beginPath();
+      ctx.moveTo(x-r,y);ctx.lineTo(x+r,y);
+      ctx.moveTo(x,y-r);ctx.lineTo(x,y+r);
+      ctx.stroke();
+    }
+  }
+  function refresh(){
+    cancelAnimationFrame(frame);
+    last = 0;
+    if (root.dataset.theme!=='dark' || document.hidden || viewer.open) return;
+    if (!stars || width!==canvas.clientWidth || height!==canvas.clientHeight) layout();
+    dirty = true;
+    frame = requestAnimationFrame(paint);
+  }
+  function reposition(){
+    dirty = true;
+    if (!frame && motion.matches) refresh();
+  }
+  window.addEventListener('scroll',reposition,{passive:true});
+  window.addEventListener('resize',refresh);
+  document.addEventListener('visibilitychange',refresh);
+  viewer.addEventListener('close',refresh);
+  motion.addEventListener('change',refresh);
+  theme.addEventListener('click',refresh);
+  new ResizeObserver(reposition).observe(main);
+  document.fonts.ready.then(reposition);
+  refresh();
+}
+setupStarfield();
+
 const papers = $('#papers');
 const tabs = document.querySelectorAll('[data-view]');
 function showAll(all){
